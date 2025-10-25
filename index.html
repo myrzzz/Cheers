@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lettre d'anniversaire 🥂</title>
+  <style>
+    :root{
+      --bg:#fdf9f6;
+      --env-top:#fff1e6;
+      --env-bottom:#ffefe0;
+      --paper:#fffdfb;
+      --accent:#b30c2e;
+      --shadow: rgba(0,0,0,0.15);
+      font-family: 'Poppins', system-ui, sans-serif;
+    }
+    body{
+      height:100vh; margin:0; display:flex; align-items:center; justify-content:center;
+      background:linear-gradient(180deg,#fff8f3 0%,var(--bg) 100%);
+    }
+    .scene{ perspective:1200px; }
+    .envelope{
+      position:relative; width:360px; height:230px; transform-style:preserve-3d;
+    }
+    .back{ position:absolute; inset:0; background:var(--env-bottom); border-radius:6px; box-shadow:0 8px 20px var(--shadow); }
+    .flap{
+      position:absolute; top:0; left:0; right:0; height:60%; background:var(--env-top);
+      clip-path:polygon(0 0,100% 0,50% 100%);
+      transform-origin:top center; transition:transform 0.8s cubic-bezier(.3,1,.3,1);
+      box-shadow:inset 0 -2px 4px rgba(0,0,0,0.1);
+      display:flex; align-items:flex-end; justify-content:center; padding-bottom:24px;
+    }
+    .envelope.open .flap{ transform:rotateX(-160deg); }
+    .toast-sticker{
+      width:60px; height:60px; border-radius:50%; background:var(--accent);
+      display:flex; align-items:center; justify-content:center; cursor:pointer;
+      font-size:32px; box-shadow:0 2px 6px rgba(0,0,0,0.2), inset 0 0 6px rgba(255,255,255,0.3);
+      position:absolute; top:48%; left:50%; transform:translate(-50%,-50%) scale(1);
+      transition:transform 0.3s ease;
+    }
+    .toast-sticker:hover{ transform:translate(-50%,-50%) scale(1.1); }
+    .envelope.open .toast-sticker{ opacity:0; pointer-events:none; }
+    .paper{
+      position:absolute; top:8%; left:8%; right:8%; bottom:8%; background:var(--paper);
+      border-radius:6px; box-shadow:0 6px 12px rgba(0,0,0,0.1);
+      padding:18px; opacity:0; transition:opacity 0.5s ease; pointer-events:none;
+      overflow-y:auto; font-family:'Georgia',serif; font-size:15px; line-height:1.5; color:#2b2b2b;
+    }
+    .paper.open{ opacity:1; pointer-events:auto; }
+    .controls{ margin-top:20px; display:flex; justify-content:center; gap:10px; }
+    button{ background:var(--accent); color:#fff; border:none; border-radius:6px; padding:6px 10px; cursor:pointer; }
+    button.secondary{ background:#fff; color:#333; border:1px solid #ddd; }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <div class="envelope" id="envelope">
+      <div class="back"></div>
+      <div class="flap"></div>
+      <div class="toast-sticker" id="heartBtn" title="Ouvre l'enveloppe">🥂</div>
+      <div class="paper" id="paper">
+        <div style="text-align:center; font-weight:bold; font-size:16px; margin-bottom:10px;">Pour toi 💖</div>
+        <p>Hi, please lis ce message quand tu es seule et que tu n’as rien d’autre à faire, c’est cheesy so bare with me.</p>
+        <p>👋👋👋 Cette année, j’ai voulu t’écrire un petit paragraphe. En ce jour, une personne trop bizarre (toi) est née, n’oublies pas de remercier ta maman de ma part.<br>
+        Tu es quelqu’un de trop spécial (needs), et tu mérites l’appréciation once in awhile. Le moment où t’as débarqué dans ma vie, j’étais intriguée par la personne que tu es. Je n’avais jamais eu une amie comme toi :</p>
+        <ul>
+          <li>TROOOPPPPP BELLEEEEEEE</li>
+          <li>GYYAAATTTTTTTTTTTT VOLUMINEEEEUUUUUXXXXXX MAGADDDDDDD</li>
+          <li>Intelligente ( ? )</li>
+        </ul>
+        <p>Tu as ton monde à toi, et tu absorbes ton entourage dedans.<br>
+        Je ne le dis pas souvent, mais tu illumines la salle dans laquelle tu es.<br>
+        Dans n’importe ce que tu fais, quand il y a Jana, c’est certifié parfait.<br>
+        C’est fou combien je ne pense pas 2 fois avant de croire ce que tu me dis, tu es super trustworthy et reliable.<br>
+        Même si on ne se parle pas 24/7, je te retrouve partout où je vais et penses à toi beaucoup (j’ai mal à la tête).<br>
+        Tu ne m’as pas juste aidé, mais tu m’as save many times.<br>
+        J’espère qu’on restera de bonnes amies, et que rien ne nous séparera.<br>
+        PLEASEEEEE NE ME REMPLACE PAS.<br>
+        To many more years,<br>
+        Je t’aime.<br>
+        P.S. Happy Birthday.</p>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="toggleBtn">Ouvrir / Fermer</button>
+    </div>
+  </div>
+  <script>
+    const env=document.getElementById('envelope');
+    const paper=document.getElementById('paper');
+    const toast=document.getElementById('heartBtn');
+    const toggle=document.getElementById('toggleBtn');
+    function openEnv(){ env.classList.add('open'); paper.classList.add('open'); }
+    function closeEnv(){ env.classList.remove('open'); paper.classList.remove('open'); }
+    toast.addEventListener('click',openEnv);
+    toggle.addEventListener('click',()=> env.classList.contains('open')?closeEnv():openEnv());
+  </script>
+</body>
+</html>
